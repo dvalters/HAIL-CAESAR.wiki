@@ -1,3 +1,5 @@
+## Timestep control in the LISFLOOD algorithm
+
 Some relevant notes on the timestepping from the Coulthard et al., (2013) paper:
 
 > However, storage cell flow models of the type described
@@ -20,16 +22,18 @@ Some relevant notes on the timestepping from the Coulthard et al., (2013) paper:
 > (described in full below) calculates the amount of discharge
 > between cells as a function of both the present water surface
 > slope, depth between cells, friction and the discharge between
-> cells from the previous iteration (representing inertia). This
-> simple integration of inertia has the effect of damping out the
+> cells from the previous iteration (representing inertia). 
+
+> **This simple integration of inertia has the effect of damping out the
 > oscillations caused by routing too much water from one cell
 > to another that lead to the chequer-boarding and allows time
 > steps that scale linearly with the grid cell size according to
-> the CFL condition (Bates et al., 2010). Furthermore, fluxes can
-> still be calculated explicitly with less computational cost per
-> time step than the Manning’s equation as the flow equation
-> now includes only a single fractional power term. This impor-
-> tant, simple modification to storage cell models means that
+> the CFL condition** (Bates et al., 2010).
+
+> Furthermore, fluxes can still be calculated explicitly with less computational cost per
+> time step than the Manning's equation as the flow equation
+> now includes only a single fractional power term. This important, 
+> simple modification to storage cell models means that
 > time steps over which the LISFLOOD-FP flow model can now
 > be run are orders of magnitude larger than those previously
 > possible with storage cell codes and much closer to those used
@@ -37,7 +41,7 @@ Some relevant notes on the timestepping from the Coulthard et al., (2013) paper:
 > LISFLOOD-FP code presents an ideal opportunity to marry this
 > new flow model with an LEM.
 
-## Reconciling different model timesteps
+## Reconciling different model timesteps in CAESAR-LISFLOOD
 
 > In CAESAR-Lisflood there are two controls on the model time
 > step. First, for the flow model the CFL condition (Equation 3)
@@ -51,7 +55,7 @@ Some relevant notes on the timestepping from the Coulthard et al., (2013) paper:
 > instabilities (again similar to the chequer-board effects
 > described previously).
 
-### Equation 3 from Coulthard et al (2013)
+#### Equation 3 from Coulthard et al (2013)
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=\Delta&space;t_{max}&space;=&space;\alpha&space;\frac{\Delta&space;x}{\sqrt{gh}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\Delta&space;t_{max}&space;=&space;\alpha&space;\frac{\Delta&space;x}{\sqrt{gh}}" title="\Delta t_{max} = \alpha \frac{\Delta x}{\sqrt{gh}}" /></a>
 
