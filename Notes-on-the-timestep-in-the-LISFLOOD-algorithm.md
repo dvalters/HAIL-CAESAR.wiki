@@ -51,6 +51,9 @@ Some relevant notes on the timestepping from the Coulthard et al., (2013) paper:
 > instabilities (again similar to the chequer-board effects
 > described previously).
 
+### Equation 3 from Coulthard et al (2013)
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\Delta&space;t_{max}&space;=&space;\alpha&space;\frac{\Delta&space;x}{\sqrt{gh}}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\Delta&space;t_{max}&space;=&space;\alpha&space;\frac{\Delta&space;x}{\sqrt{gh}}" title="\Delta t_{max} = \alpha \frac{\Delta x}{\sqrt{gh}}" /></a>
 
 > This leads to situations where the flow model time step is
 > smaller than the erosion/deposition time step (for example
